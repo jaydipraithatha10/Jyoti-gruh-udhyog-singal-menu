@@ -460,3 +460,37 @@ footer p {
         padding: 11px 10px;
     }
 }
+
+
+/* PRODUCT PHOTO TOP - ORIGINAL STYLE */
+
+#menuContainer .category > div[id^="cat-"][style*="block"] {
+    display: block !important;
+}
+
+.product-row {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    padding: 18px 12px !important;
+    margin: 15px 0 !important;
+}
+
+.product-row img.product-image {
+    display: block !important;
+    width: 150px !important;
+    max-width: 100% !important;
+    margin: 0 auto 12px !important;
+}
+
+.product-name {
+    text-align: center !important;
+}
+
+.product-option {
+    text-align: center !important;
+}
+
+.qty-box {
+    justify-content: center !important;
+}

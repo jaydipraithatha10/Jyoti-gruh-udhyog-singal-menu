@@ -515,3 +515,16 @@ footer p {
     flex-shrink: 0;
     margin-left: auto;
 }
+
+
+.category-title {
+    min-height: 100px;
+}
+
+.category-title > span:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+    text-align: center;
+}

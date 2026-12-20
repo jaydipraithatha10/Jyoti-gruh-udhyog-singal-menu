@@ -2,7 +2,7 @@
 /* =========================================
    JYOTI GRUH UDHYOG
    PREMIUM BROWN + GOLD THEME
-   2 COLUMN CATEGORY + FULL WIDTH PRODUCTS
+   CATEGORY + FULL WIDTH PRODUCT LAYOUT
 ========================================= */
 
 * {
@@ -59,6 +59,8 @@ body {
     color: #ffffff;
     font-size: 15px;
 }
+
+/* CALL + WHATSAPP */
 
 .contact {
     display: flex !important;
@@ -126,23 +128,15 @@ body {
     color: #d0d0d0;
 }
 
-/* MAIN MENU */
+/* MAIN MENU GRID */
 
 #menuContainer {
-    display: block !important;
-    width: 100% !important;
-    padding: 16px !important;
-}
-
-/* CATEGORY ROW - TWO COLUMNS */
-
-.category-row {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px !important;
     width: 100% !important;
-    margin: 0 0 14px 0 !important;
-    align-items: stretch !important;
+    padding: 16px !important;
+    align-items: start !important;
 }
 
 /* CATEGORY BOX */
@@ -192,15 +186,15 @@ body {
     font-weight: 700;
 }
 
-/* CATEGORY PRODUCTS FULL WIDTH */
+/* FULL WIDTH PRODUCT SECTION */
 
 .category-products {
+    grid-column: 1 / -1 !important;
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin: 0 0 22px 0 !important;
+    margin: 0 0 18px 0 !important;
     padding: 0 !important;
-    grid-column: 1 / -1 !important;
 }
 
 /* PRODUCT CARD */
@@ -299,7 +293,7 @@ body {
     color: #ffffff;
 }
 
-/* CART */
+/* CART BAR */
 
 .cart-bar {
     position: fixed;
@@ -339,7 +333,7 @@ body {
     cursor: pointer;
 }
 
-/* REVIEW */
+/* REVIEW SECTION */
 
 .review-section {
     background: linear-gradient(145deg,#2c2017,#1c140f);
@@ -373,9 +367,17 @@ body {
     cursor: pointer;
 }
 
-.review-btn.excellent { background: #286b38; }
-.review-btn.good { background: #97701e; }
-.review-btn.improve { background: #873a30; }
+.review-btn.excellent {
+    background: #286b38;
+}
+
+.review-btn.good {
+    background: #97701e;
+}
+
+.review-btn.improve {
+    background: #873a30;
+}
 
 /* LOADER */
 
@@ -403,12 +405,15 @@ body {
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* NO PRODUCTS */
 
 .no-products {
+    grid-column: 1 / -1;
     text-align: center;
     padding: 80px 20px;
     color: #ffffff;
@@ -449,7 +454,7 @@ footer p {
 
 /* MOBILE */
 
-@media(max-width:768px) {
+@media (max-width: 768px) {
 
     .header {
         padding: 24px 16px 28px;
@@ -517,7 +522,7 @@ footer p {
 
 /* SMALL MOBILE */
 
-@media(max-width:380px) {
+@media (max-width: 380px) {
 
     .header h1 {
         font-size: 21px;
@@ -527,10 +532,6 @@ footer p {
     .whatsapp-btn {
         padding: 10px 15px;
         font-size: 14px;
-    }
-
-    .category-row {
-        gap: 8px !important;
     }
 
     .category-title {

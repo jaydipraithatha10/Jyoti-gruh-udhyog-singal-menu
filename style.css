@@ -503,13 +503,21 @@ footer p {
     }
 }
 
+
+/* JYOTI PRODUCT IMAGE SIZE */
+
+.product-row {
+    overflow: hidden;
+}
+
 .product-image {
     display: block;
     width: 100%;
-    max-width: 280px;
-    height: 170px;
-    object-fit: cover;
-    margin: 0 auto 14px;
+    max-width: 240px;
+    height: 180px;
+    object-fit: contain;
+    margin: 0 auto 15px;
     border-radius: 12px;
     border: 1px solid #bd9145;
+    background: #1c140f;
 }

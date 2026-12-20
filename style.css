@@ -460,3 +460,32 @@ footer p {
         padding: 11px 10px;
     }
 }
+
+
+
+/* CATEGORY - 2 COLUMNS */
+
+#menuContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.category {
+    min-width: 0;
+    margin-bottom: 10px;
+}
+
+.category-title {
+    min-height: 85px;
+    padding: 12px 8px;
+    font-size: 15px;
+    text-align: center;
+    gap: 5px;
+}
+
+.category-count {
+    padding: 4px 8px;
+    font-size: 11px;
+}

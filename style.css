@@ -579,3 +579,33 @@ footer p {
 .qty {
     font-size: 18px;
 }
+
+
+/* SINGLE MENU FULL WIDTH FIX */
+
+#menuContainer {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 12px !important;
+}
+
+#menuContainer > .category {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 22px !important;
+}
+
+#menuContainer .category > div[id^="cat-"][style*="block"] {
+    display: grid !important;
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+#menuContainer .product-row {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}

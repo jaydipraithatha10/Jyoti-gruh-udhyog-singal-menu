@@ -1,7 +1,7 @@
 
 /* =================================
    JYOTI GRUH UDHYOG
-   PREMIUM DARK GOLD THEME
+   PREMIUM BROWN + WHITE THEME
 ================================= */
 
 * {
@@ -17,7 +17,7 @@ html {
 
 body {
     background: #17110d;
-    color: #f5e7c5;
+    color: #ffffff;
     overflow-x: hidden;
 }
 
@@ -25,7 +25,7 @@ body {
 
 .header {
     background: linear-gradient(145deg,#100b08,#392012,#160e09);
-    color: #f7d98b;
+    color: #ffffff;
     text-align: center;
     padding: 28px 16px 30px;
     border-bottom: 2px solid #bd9145;
@@ -48,19 +48,14 @@ body {
     font-size: 26px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: #f6d88c;
+    color: #ffffff;
     text-shadow: 1px 2px 3px #000;
 }
 
-.tagline {
-    margin-top: 8px;
-    color: #e8c98b;
-    font-size: 15px;
-}
-
+.tagline,
 .location {
-    margin-top: 9px;
-    color: #d9c49b;
+    margin-top: 8px;
+    color: #ffffff;
     font-size: 15px;
 }
 
@@ -102,7 +97,7 @@ body {
 .product-heading {
     margin-bottom: 17px;
     text-align: center;
-    color: #e8c16f;
+    color: #ffffff;
     font-size: 23px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -123,11 +118,11 @@ body {
     outline: none;
     font-size: 15px;
     background: #261a12;
-    color: #fff0ce;
+    color: #ffffff;
 }
 
 #searchInput::placeholder {
-    color: #b9a17b;
+    color: #d0d0d0;
 }
 
 /* MENU */
@@ -145,7 +140,7 @@ body {
     justify-content: space-between;
     align-items: center;
     background: linear-gradient(120deg,#57351b,#29190f);
-    color: #f5d78c;
+    color: #ffffff;
     padding: 16px 18px;
     border-radius: 13px;
     border: 1px solid #bd9145;
@@ -176,25 +171,23 @@ body {
     overflow: hidden;
 }
 
-/* PRODUCT IMAGE - FIXED SMALL SIZE */
-
 .product-row img.product-image {
     display: block !important;
-    width: 180px !important;
-    max-width: 180px !important;
-    height: 130px !important;
-    max-height: 130px !important;
+    width: 150px !important;
+    max-width: 150px !important;
+    height: auto !important;
+    max-height: none !important;
     object-fit: contain !important;
-    margin: 0 auto 12px !important;
-    border-radius: 10px;
-    border: 1px solid #bd9145;
-    background: #1c140f;
+    margin: 0 auto 8px !important;
+    border: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
 }
 
 .product-name {
     font-size: 20px;
     font-weight: 700;
-    color: #f5d78c;
+    color: #ffffff;
     line-height: 1.5;
 }
 
@@ -205,7 +198,7 @@ body {
     padding: 8px 18px;
     border-radius: 30px;
     background: #49301d;
-    color: #efd29a;
+    color: #ffffff;
     border: 1px solid #94703c;
     font-size: 14px;
     font-weight: 600;
@@ -237,7 +230,7 @@ body {
     text-align: center;
     font-size: 22px;
     font-weight: 700;
-    color: #f5d78c;
+    color: #ffffff;
 }
 
 /* CART */
@@ -258,13 +251,13 @@ body {
 }
 
 .cart-details strong {
-    color: #f5d78c;
+    color: #ffffff;
     font-size: 16px;
 }
 
 #cartTotal {
     margin-top: 4px;
-    color: #f2cf7b;
+    color: #ffffff;
     font-size: 22px;
     font-weight: 700;
 }
@@ -292,7 +285,7 @@ body {
 }
 
 .review-section h3 {
-    color: #f3d58b;
+    color: #ffffff;
     font-size: 19px;
     margin-bottom: 18px;
 }
@@ -339,7 +332,7 @@ body {
 
 .loader p {
     margin-top: 15px;
-    color: #e5bd69;
+    color: #ffffff;
     font-weight: 600;
 }
 
@@ -352,7 +345,7 @@ body {
 .no-products {
     text-align: center;
     padding: 80px 20px;
-    color: #cbb58e;
+    color: #ffffff;
     font-size: 20px;
     font-weight: 700;
 }
@@ -368,14 +361,16 @@ footer {
 }
 
 footer p {
-    color: #d7b66f;
+    color: #ffffff;
     font-size: 14px;
     font-weight: 500;
 }
 
 /* SCROLLBAR */
 
-::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar {
+    width: 7px;
+}
 
 ::-webkit-scrollbar-thumb {
     background: #a77b38;
@@ -398,9 +393,13 @@ footer p {
         height: 90px;
     }
 
-    .header h1 { font-size: 23px; }
+    .header h1 {
+        font-size: 23px;
+    }
 
-    .product-heading { font-size: 21px; }
+    .product-heading {
+        font-size: 21px;
+    }
 
     #searchInput {
         height: 48px;
@@ -419,11 +418,11 @@ footer p {
     .product-row img.product-image {
         width: 150px !important;
         max-width: 150px !important;
-        height: 110px !important;
-        max-height: 110px !important;
     }
 
-    .product-name { font-size: 18px; }
+    .product-name {
+        font-size: 18px;
+    }
 
     .qty-btn {
         width: 42px;
@@ -431,18 +430,24 @@ footer p {
         font-size: 22px;
     }
 
-    .cart-bar { padding: 12px 10px; }
+    .cart-bar {
+        padding: 12px 10px;
+    }
 
     #orderBtn {
         padding: 12px 13px;
         font-size: 13px;
     }
 
-    footer { padding-bottom: 95px; }
+    footer {
+        padding-bottom: 95px;
+    }
 }
 
 @media(max-width:380px) {
-    .header h1 { font-size: 21px; }
+    .header h1 {
+        font-size: 21px;
+    }
 
     .call-btn,
     .whatsapp-btn {
@@ -454,40 +459,4 @@ footer p {
         font-size: 12px;
         padding: 11px 10px;
     }
-}
-.product-row img.product-image {
-    border: none !important;
-    background: transparent !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-}
-
-
-/* REMOVE EXTRA SPACE AROUND PRODUCT IMAGE */
-
-.product-row img.product-image {
-    width: 150px !important;
-    height: auto !important;
-    max-width: 150px !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    display: block !important;
-    margin: 0 auto 10px !important;
-    padding: 0 !important;
-    border: none !important;
-    background: transparent !important;
-    border-radius: 0 !important;
-}
-
-
-.product-row img.product-image {
-    margin-bottom: 0 !important;
-}
-
-.product-row .product-name {
-    margin-top: 0 !important;
-}
-
-.product-row img.product-image {
-    margin-bottom: 8px !important;
 }

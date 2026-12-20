@@ -521,3 +521,26 @@ footer p {
     padding: 12px 8px !important;
     text-align: center !important;
 }
+
+
+
+/* PRODUCT FULL WIDTH FIX */
+
+#menuContainer > .all-products {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+#menuContainer .all-products > .category-products {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+#menuContainer .product-row {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}

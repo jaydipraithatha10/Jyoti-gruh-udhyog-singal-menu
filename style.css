@@ -455,3 +455,9 @@ footer p {
         padding: 11px 10px;
     }
 }
+.product-row img.product-image {
+    border: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}

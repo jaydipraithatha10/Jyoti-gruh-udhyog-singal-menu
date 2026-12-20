@@ -1,7 +1,7 @@
 
 /* =================================
    JYOTI GRUH UDHYOG
-   PREMIUM DARK GOLD LUXURY THEME
+   PREMIUM DARK GOLD THEME
 ================================= */
 
 * {
@@ -24,7 +24,7 @@ body {
 /* HEADER */
 
 .header {
-    background: linear-gradient(145deg, #100b08, #392012, #160e09);
+    background: linear-gradient(145deg,#100b08,#392012,#160e09);
     color: #f7d98b;
     text-align: center;
     padding: 28px 16px 30px;
@@ -56,7 +56,6 @@ body {
     margin-top: 8px;
     color: #e8c98b;
     font-size: 15px;
-    letter-spacing: .5px;
 }
 
 .location {
@@ -93,12 +92,7 @@ body {
     color: #fff;
 }
 
-.call-btn:hover,
-.whatsapp-btn:hover {
-    transform: translateY(-3px);
-}
-
-/* PRODUCT HEADER */
+/* MENU HEADER */
 
 .menu-header {
     background: #17110d;
@@ -134,11 +128,6 @@ body {
 
 #searchInput::placeholder {
     color: #b9a17b;
-}
-
-#searchInput:focus {
-    border-color: #f5d98d;
-    box-shadow: 0 0 10px rgba(218,174,88,.2);
 }
 
 /* MENU */
@@ -180,17 +169,26 @@ body {
     background: linear-gradient(145deg,#2c2017,#1c140f);
     border-radius: 16px;
     margin: 15px 0;
-    padding: 22px 16px;
+    padding: 18px 16px;
     text-align: center;
     border: 1px solid #73532d;
     box-shadow: 0 7px 20px rgba(0,0,0,.35);
-    transition: .25s;
+    overflow: hidden;
 }
 
-.product-row:hover {
-    transform: translateY(-3px);
-    border-color: #e4bd70;
-    box-shadow: 0 10px 25px rgba(0,0,0,.5);
+/* PRODUCT IMAGE - FIXED SMALL SIZE */
+
+.product-row img.product-image {
+    display: block !important;
+    width: 180px !important;
+    max-width: 180px !important;
+    height: 130px !important;
+    max-height: 130px !important;
+    object-fit: contain !important;
+    margin: 0 auto 12px !important;
+    border-radius: 10px;
+    border: 1px solid #bd9145;
+    background: #1c140f;
 }
 
 .product-name {
@@ -232,16 +230,6 @@ body {
     font-size: 24px;
     font-weight: 700;
     cursor: pointer;
-    transition: .25s;
-}
-
-.qty-btn:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 12px rgba(218,174,88,.4);
-}
-
-.qty-btn:active {
-    transform: scale(.92);
 }
 
 .qty {
@@ -290,11 +278,6 @@ body {
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 5px 15px rgba(37,211,102,.2);
-}
-
-#orderBtn:hover {
-    transform: translateY(-2px);
 }
 
 /* REVIEW */
@@ -305,7 +288,6 @@ body {
     padding: 22px 18px;
     border-radius: 17px;
     border: 1px solid #8e6a36;
-    box-shadow: 0 8px 20px rgba(0,0,0,.35);
     text-align: center;
 }
 
@@ -332,17 +314,9 @@ body {
     cursor: pointer;
 }
 
-.review-btn.excellent {
-    background: #286b38;
-}
-
-.review-btn.good {
-    background: #97701e;
-}
-
-.review-btn.improve {
-    background: #873a30;
-}
+.review-btn.excellent { background: #286b38; }
+.review-btn.good { background: #97701e; }
+.review-btn.improve { background: #873a30; }
 
 /* LOADER */
 
@@ -370,20 +344,7 @@ body {
 }
 
 @keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.voice-btn.listening {
-    background: #d32f2f;
-    animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-    50% {
-        transform: scale(1.12);
-    }
+    to { transform: rotate(360deg); }
 }
 
 /* NO PRODUCTS */
@@ -410,14 +371,11 @@ footer p {
     color: #d7b66f;
     font-size: 14px;
     font-weight: 500;
-    letter-spacing: .4px;
 }
 
 /* SCROLLBAR */
 
-::-webkit-scrollbar {
-    width: 7px;
-}
+::-webkit-scrollbar { width: 7px; }
 
 ::-webkit-scrollbar-thumb {
     background: #a77b38;
@@ -440,13 +398,9 @@ footer p {
         height: 90px;
     }
 
-    .header h1 {
-        font-size: 23px;
-    }
+    .header h1 { font-size: 23px; }
 
-    .product-heading {
-        font-size: 21px;
-    }
+    .product-heading { font-size: 21px; }
 
     #searchInput {
         height: 48px;
@@ -459,12 +413,17 @@ footer p {
     }
 
     .product-row {
-        padding: 18px 15px;
+        padding: 16px 12px;
     }
 
-    .product-name {
-        font-size: 18px;
+    .product-row img.product-image {
+        width: 150px !important;
+        max-width: 150px !important;
+        height: 110px !important;
+        max-height: 110px !important;
     }
+
+    .product-name { font-size: 18px; }
 
     .qty-btn {
         width: 42px;
@@ -472,24 +431,18 @@ footer p {
         font-size: 22px;
     }
 
-    .cart-bar {
-        padding: 12px 10px;
-    }
+    .cart-bar { padding: 12px 10px; }
 
     #orderBtn {
         padding: 12px 13px;
         font-size: 13px;
     }
 
-    footer {
-        padding-bottom: 95px;
-    }
+    footer { padding-bottom: 95px; }
 }
 
 @media(max-width:380px) {
-    .header h1 {
-        font-size: 21px;
-    }
+    .header h1 { font-size: 21px; }
 
     .call-btn,
     .whatsapp-btn {
@@ -501,23 +454,4 @@ footer p {
         font-size: 12px;
         padding: 11px 10px;
     }
-}
-
-
-/* JYOTI PRODUCT IMAGE SIZE */
-
-.product-row {
-    overflow: hidden;
-}
-
-.product-image {
-    display: block;
-    width: 100%;
-    max-width: 240px;
-    height: 180px;
-    object-fit: contain;
-    margin: 0 auto 15px;
-    border-radius: 12px;
-    border: 1px solid #bd9145;
-    background: #1c140f;
 }

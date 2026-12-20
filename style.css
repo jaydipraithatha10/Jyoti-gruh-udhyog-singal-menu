@@ -478,3 +478,12 @@ footer p {
     background: transparent !important;
     border-radius: 0 !important;
 }
+
+
+.product-row img.product-image {
+    margin-bottom: 0 !important;
+}
+
+.product-row .product-name {
+    margin-top: 0 !important;
+}

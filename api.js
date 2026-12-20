@@ -1,7 +1,7 @@
 
 /* =========================================
    JYOTI GRUH UDHYOG
-   PREMIUM MENU + WHATSAPP CART
+   CATEGORY + PRODUCT + WHATSAPP CART
 ========================================= */
 
 const SHEET_URL =
@@ -16,113 +16,9 @@ const loader = document.getElementById("loader");
 const cartBar = document.getElementById("cartBar");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
+const orderBtn = document.getElementById("orderBtn");
 
-/* =========================================
-   FINAL DESIGN CSS
-========================================= */
-
-const style = document.createElement("style");
-
-style.textContent = `
-#menuContainer {
-    display: block !important;
-    width: 100% !important;
-    padding: 16px !important;
-}
-
-.category-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
-    width: 100% !important;
-    align-items: stretch !important;
-}
-
-.category-tile {
-    min-width: 0 !important;
-    width: 100% !important;
-    min-height: 90px !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 5px !important;
-    padding: 12px 8px !important;
-    margin: 0 !important;
-    text-align: center !important;
-    cursor: pointer;
-}
-
-.category-name {
-    flex: 1 !important;
-    text-align: center !important;
-    line-height: 1.3 !important;
-    overflow-wrap: anywhere !important;
-}
-
-.category-count {
-    flex-shrink: 0 !important;
-}
-
-.all-products {
-    display: block !important;
-    width: 100% !important;
-    margin-top: 20px !important;
-}
-
-.category-products {
-    display: none;
-    width: 100% !important;
-}
-
-.product-row {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    margin: 15px 0 !important;
-    padding: 18px 12px !important;
-    text-align: center !important;
-}
-
-.product-row img.product-image {
-    display: block !important;
-    width: 150px !important;
-    max-width: 100% !important;
-    height: auto !important;
-    margin: 0 auto 12px !important;
-    object-fit: contain !important;
-}
-
-.product-name {
-    text-align: center !important;
-}
-
-.product-option {
-    text-align: center !important;
-}
-
-.qty-box {
-    justify-content: center !important;
-}
-
-@media(max-width:380px) {
-    .category-tile {
-        min-height: 85px !important;
-        padding: 10px 5px !important;
-        font-size: 13px !important;
-    }
-
-    .category-count {
-        font-size: 11px !important;
-        padding: 4px 7px !important;
-    }
-}
-`;
-
-document.head.appendChild(style);
-
-/* =========================================
-   CSV PARSER
-========================================= */
+/* CSV PARSER */
 
 function parseCSV(text) {
     const rows = [];
@@ -168,9 +64,7 @@ function parseCSV(text) {
     return rows;
 }
 
-/* =========================================
-   LOAD PRODUCTS
-========================================= */
+/* LOAD PRODUCTS */
 
 async function loadProducts() {
     try {
@@ -181,36 +75,32 @@ async function loadProducts() {
         });
 
         if (!response.ok) {
-            throw new Error("Google Sheet could not be loaded");
+            throw new Error("Sheet loading failed");
         }
 
         const csv = await response.text();
-
         buildMenu(csv);
 
     } catch (error) {
-        console.error("Jyoti Products Error:", error);
+        console.error(error);
 
         if (loader) loader.style.display = "none";
 
         menuContainer.innerHTML = `
             <div class="no-products">
-                ⚠️<br><br>
-                Products Loading Failed
+                ⚠️<br><br>Products Loading Failed
             </div>
         `;
     }
 }
 
-/* =========================================
-   BUILD MENU
-========================================= */
+/* BUILD MENU */
 
 function buildMenu(csv) {
     const rows = parseCSV(csv);
 
     if (rows.length <= 1) {
-        throw new Error("No product rows found");
+        throw new Error("No products found");
     }
 
     rows.shift();
@@ -219,14 +109,6 @@ function buildMenu(csv) {
 
     rows.forEach(cols => {
         if (cols.length < 6) return;
-
-        // B = Category
-        // C = Product
-        // D = Weight
-        // E = Price
-        // F = Status
-        // G = Voice Keywords
-        // H = Product Image
 
         const category = (cols[1] || "").trim();
         const name = (cols[2] || "").trim();
@@ -242,24 +124,20 @@ function buildMenu(csv) {
             .filter(Boolean);
 
         if (!category || !name) return;
-
         if (status.toLowerCase() !== "active") return;
-
-        const product = {
-            name,
-            weight,
-            price: isNaN(price) ? 0 : price,
-            status,
-            image,
-            voiceKeywords,
-            qty: 0
-        };
 
         if (!categoryMap[category]) {
             categoryMap[category] = [];
         }
 
-        categoryMap[category].push(product);
+        categoryMap[category].push({
+            name,
+            weight,
+            price: isNaN(price) ? 0 : price,
+            image,
+            voiceKeywords,
+            qty: 0
+        });
     });
 
     menu = Object.keys(categoryMap).map(category => ({
@@ -276,11 +154,10 @@ function buildMenu(csv) {
 }
 
 /* START */
+
 loadProducts();
 
-/* =========================================
-   ESCAPE HTML
-========================================= */
+/* ESCAPE HTML */
 
 function escapeHTML(value) {
     return String(value)
@@ -291,9 +168,100 @@ function escapeHTML(value) {
         .replace(/'/g, "&#039;");
 }
 
-/* =========================================
-   RENDER MENU
-========================================= */
+/* GROUP PRODUCTS BY NAME */
+
+function groupProducts(products) {
+    const groups = {};
+
+    products.forEach(product => {
+        const key = product.name.toLowerCase().trim();
+
+        if (!groups[key]) groups[key] = [];
+
+        groups[key].push(product);
+    });
+
+    return Object.values(groups);
+}
+
+/* RENDER PRODUCT CARD */
+
+function createProductCard(products, categoryIndex) {
+    const first = products[0];
+
+    const card = document.createElement("div");
+    card.className = "product-row";
+
+    let html = "";
+
+    if (first.image && /^https?:\/\//i.test(first.image)) {
+        html += `
+            <img
+                class="product-image"
+                src="${escapeHTML(first.image)}"
+                alt="${escapeHTML(first.name)}"
+                loading="lazy"
+                onerror="this.style.display='none'"
+            >
+        `;
+    }
+
+    html += `
+        <div class="product-name">
+            ${escapeHTML(first.name)}
+        </div>
+    `;
+
+    products.forEach(product => {
+        html += `
+            <div class="product-option">
+
+                <div class="product-info">
+                    ${escapeHTML(product.weight)}
+                    &nbsp; • &nbsp;
+                    ₹${product.price}
+                </div>
+
+                <div class="qty-box">
+
+                    <button type="button"
+                        class="qty-btn"
+                        data-category="${categoryIndex}"
+                        data-name="${encodeURIComponent(product.name)}"
+                        data-weight="${encodeURIComponent(product.weight)}"
+                        data-change="-1">−</button>
+
+                    <span class="qty">${product.qty}</span>
+
+                    <button type="button"
+                        class="qty-btn"
+                        data-category="${categoryIndex}"
+                        data-name="${encodeURIComponent(product.name)}"
+                        data-weight="${encodeURIComponent(product.weight)}"
+                        data-change="1">+</button>
+
+                </div>
+            </div>
+        `;
+    });
+
+    card.innerHTML = html;
+
+    card.querySelectorAll(".qty-btn").forEach(button => {
+        button.addEventListener("click", function() {
+            changeQty(
+                Number(this.dataset.category),
+                decodeURIComponent(this.dataset.name),
+                decodeURIComponent(this.dataset.weight),
+                Number(this.dataset.change)
+            );
+        });
+    });
+
+    return card;
+}
+
+/* RENDER MENU */
 
 function renderMenu(search = "") {
     if (!menuContainer) return;
@@ -304,163 +272,81 @@ function renderMenu(search = "") {
 
     let totalProducts = 0;
 
-    const categoryGrid = document.createElement("div");
-    categoryGrid.className = "category-grid";
-
-    const productsContainer = document.createElement("div");
-    productsContainer.className = "all-products";
-
-    menu.forEach((category, index) => {
-
-        const filteredProducts = category.products.filter(product =>
+    const visibleCategories = menu.map((category, index) => {
+        const filtered = category.products.filter(product =>
             product.name.toLowerCase().includes(keyword) ||
             category.category.toLowerCase().includes(keyword) ||
             product.weight.toLowerCase().includes(keyword) ||
             product.price.toString().includes(keyword)
         );
 
-        if (filteredProducts.length === 0) return;
+        return {
+            category,
+            index,
+            groups: groupProducts(filtered)
+        };
+    }).filter(item => item.groups.length > 0);
 
-        const grouped = {};
-
-        filteredProducts.forEach(product => {
-            const key = product.name.toLowerCase().trim();
-
-            if (!grouped[key]) grouped[key] = [];
-
-            grouped[key].push(product);
-        });
-
-        const productGroups = Object.values(grouped);
-
-        totalProducts += productGroups.length;
-
-        /* CATEGORY TILE */
-
-        const tile = document.createElement("div");
-        tile.className = "category-title category-tile";
-
-        tile.innerHTML = `
-            <span class="category-name">
-                ${escapeHTML(category.category)}
-            </span>
-
-            <span class="category-count">
-                (${productGroups.length})
-            </span>
-        `;
-
-        const isOpen =
-            keyword !== "" ||
-            openCategories[index] === true;
-
-        tile.addEventListener("click", function() {
-            toggleCategory(index);
-        });
-
-        categoryGrid.appendChild(tile);
-
-        /* PRODUCT SECTION */
-
-        const section = document.createElement("section");
-
-        section.className = "category-products";
-        section.style.display = isOpen ? "block" : "none";
-
-        productGroups.forEach(products => {
-
-            const firstProduct = products[0];
-
-            const card = document.createElement("div");
-            card.className = "product-row";
-
-            let html = "";
-
-            if (
-                firstProduct.image &&
-                /^https?:\/\//i.test(firstProduct.image)
-            ) {
-                html += `
-                    <img
-                        class="product-image"
-                        src="${escapeHTML(firstProduct.image)}"
-                        alt="${escapeHTML(firstProduct.name)}"
-                        loading="lazy"
-                        onerror="this.style.display='none'"
-                    >
-                `;
-            }
-
-            html += `
-                <div class="product-name">
-                    ${escapeHTML(firstProduct.name)}
-                </div>
-            `;
-
-            products.forEach(product => {
-
-                html += `
-                    <div class="product-option">
-
-                        <div class="product-info">
-                            ${escapeHTML(product.weight)}
-                            &nbsp; • &nbsp;
-                            ₹${product.price}
-                        </div>
-
-                        <div class="qty-box">
-
-                            <button type="button"
-                                class="qty-btn"
-                                data-category="${index}"
-                                data-name="${encodeURIComponent(product.name)}"
-                                data-weight="${encodeURIComponent(product.weight)}"
-                                data-change="-1">
-                                −
-                            </button>
-
-                            <span class="qty">
-                                ${product.qty}
-                            </span>
-
-                            <button type="button"
-                                class="qty-btn"
-                                data-category="${index}"
-                                data-name="${encodeURIComponent(product.name)}"
-                                data-weight="${encodeURIComponent(product.weight)}"
-                                data-change="1">
-                                +
-                            </button>
-
-                        </div>
-                    </div>
-                `;
-            });
-
-            card.innerHTML = html;
-
-            card.querySelectorAll(".qty-btn").forEach(button => {
-                button.addEventListener("click", function() {
-                    changeQty(
-                        Number(this.dataset.category),
-                        decodeURIComponent(this.dataset.name),
-                        decodeURIComponent(this.dataset.weight),
-                        Number(this.dataset.change)
-                    );
-                });
-            });
-
-            section.appendChild(card);
-        });
-
-        productsContainer.appendChild(section);
+    visibleCategories.forEach(item => {
+        totalProducts += item.groups.length;
     });
 
-    menuContainer.appendChild(categoryGrid);
-    menuContainer.appendChild(productsContainer);
+    /* DISPLAY CATEGORIES IN PAIRS */
 
-    const countElement =
-        document.getElementById("productCount");
+    for (let i = 0; i < visibleCategories.length; i += 2) {
+
+        const row = document.createElement("div");
+        row.className = "category-row";
+
+        const pair = visibleCategories.slice(i, i + 2);
+
+        pair.forEach(item => {
+            const tile = document.createElement("div");
+
+            tile.className = "category-title category-tile";
+
+            tile.innerHTML = `
+                <span class="category-name">
+                    ${escapeHTML(item.category.category)}
+                </span>
+
+                <span class="category-count">
+                    (${item.groups.length})
+                </span>
+            `;
+
+            tile.addEventListener("click", () => {
+                toggleCategory(item.index);
+            });
+
+            row.appendChild(tile);
+        });
+
+        menuContainer.appendChild(row);
+
+        /* PRODUCTS DIRECTLY BELOW THEIR CATEGORY ROW */
+
+        const opened = pair.filter(item =>
+            keyword !== "" ||
+            openCategories[item.index] === true
+        );
+
+        opened.forEach(item => {
+            const section = document.createElement("section");
+            section.className = "category-products";
+            section.style.display = "block";
+
+            item.groups.forEach(products => {
+                section.appendChild(
+                    createProductCard(products, item.index)
+                );
+            });
+
+            menuContainer.appendChild(section);
+        });
+    }
+
+    const countElement = document.getElementById("productCount");
 
     if (countElement) {
         countElement.innerText = totalProducts;
@@ -469,16 +355,13 @@ function renderMenu(search = "") {
     if (totalProducts === 0) {
         menuContainer.innerHTML = `
             <div class="no-products">
-                🔍<br><br>
-                No Products Found
+                🔍<br><br>No Products Found
             </div>
         `;
     }
 }
 
-/* =========================================
-   SEARCH
-========================================= */
+/* SEARCH */
 
 if (searchInput) {
     searchInput.addEventListener("input", function() {
@@ -486,9 +369,7 @@ if (searchInput) {
     });
 }
 
-/* =========================================
-   CATEGORY OPEN / CLOSE
-========================================= */
+/* CATEGORY OPEN / CLOSE */
 
 function toggleCategory(index) {
     openCategories[index] =
@@ -497,9 +378,7 @@ function toggleCategory(index) {
     renderMenu(searchInput ? searchInput.value : "");
 }
 
-/* =========================================
-   CHANGE QUANTITY
-========================================= */
+/* CHANGE QUANTITY */
 
 function changeQty(categoryIndex, productName, weight, change) {
     const category = menu[categoryIndex];
@@ -525,9 +404,7 @@ function changeQty(categoryIndex, productName, weight, change) {
     renderMenu(searchInput ? searchInput.value : "");
 }
 
-/* =========================================
-   UPDATE CART
-========================================= */
+/* UPDATE CART */
 
 function updateCart() {
     let totalItems = 0;
@@ -535,22 +412,15 @@ function updateCart() {
 
     menu.forEach(category => {
         category.products.forEach(product => {
-
             if (product.qty > 0) {
                 totalItems += product.qty;
                 totalPrice += product.qty * product.price;
             }
-
         });
     });
 
-    if (cartItems) {
-        cartItems.innerText = totalItems;
-    }
-
-    if (cartTotal) {
-        cartTotal.innerText = "₹" + totalPrice;
-    }
+    if (cartItems) cartItems.innerText = totalItems;
+    if (cartTotal) cartTotal.innerText = "₹" + totalPrice;
 
     if (cartBar) {
         cartBar.style.display =
@@ -558,9 +428,7 @@ function updateCart() {
     }
 }
 
-/* =========================================
-   REVIEW
-========================================= */
+/* REVIEW */
 
 function sendReview(review) {
     const message = `નમસ્તે 🙏
@@ -578,50 +446,33 @@ ${review}
     );
 }
 
-/* =========================================
-   WHATSAPP ORDER
-========================================= */
-
-const orderBtn = document.getElementById("orderBtn");
+/* WHATSAPP ORDER */
 
 if (orderBtn) {
-
     orderBtn.addEventListener("click", function() {
 
         let total = 0;
-
-        let message =
-            "🛒 *Jyoti Gruh Udhyog*\n\n";
+        let message = "🛒 *Jyoti Gruh Udhyog*\n\n";
 
         menu.forEach(category => {
-
             let found = false;
 
             category.products.forEach(product => {
-
                 if (product.qty > 0) {
-
                     if (!found) {
                         message +=
-                            "\n📦 *" +
-                            category.category +
-                            "*\n";
-
+                            "\n📦 *" + category.category + "*\n";
                         found = true;
                     }
 
-                    const amount =
-                        product.qty * product.price;
-
+                    const amount = product.qty * product.price;
                     total += amount;
 
                     message +=
                         "• " + product.name + "\n" +
                         product.weight + " × " +
-                        product.qty + " = ₹" +
-                        amount + "\n";
+                        product.qty + " = ₹" + amount + "\n";
                 }
-
             });
         });
 
@@ -648,23 +499,18 @@ if (orderBtn) {
         localStorage.removeItem("jyotiCart");
 
         updateCart();
-
         openCategories = {};
-
         renderMenu();
     });
 }
 
-/* =========================================
-   SAVE CART
-========================================= */
+/* SAVE CART */
 
 function saveCart() {
     const cart = [];
 
     menu.forEach(category => {
         category.products.forEach(product => {
-
             if (product.qty > 0) {
                 cart.push({
                     category: category.category,
@@ -673,23 +519,16 @@ function saveCart() {
                     qty: product.qty
                 });
             }
-
         });
     });
 
-    localStorage.setItem(
-        "jyotiCart",
-        JSON.stringify(cart)
-    );
+    localStorage.setItem("jyotiCart", JSON.stringify(cart));
 }
 
-/* =========================================
-   RESTORE CART
-========================================= */
+/* RESTORE CART */
 
 function restoreCart() {
-    const savedCart =
-        localStorage.getItem("jyotiCart");
+    const savedCart = localStorage.getItem("jyotiCart");
 
     if (!savedCart) return;
 
@@ -699,28 +538,24 @@ function restoreCart() {
         if (!Array.isArray(cart)) return;
 
         cart.forEach(saved => {
-
             const category = menu.find(
                 c => c.category === saved.category
             );
 
             if (!category) return;
 
-            const product = category.products.find(
-                p =>
-                    p.name === saved.name &&
-                    p.weight === saved.weight
+            const product = category.products.find(p =>
+                p.name === saved.name &&
+                p.weight === saved.weight
             );
 
             if (product) {
                 product.qty = Number(saved.qty) || 0;
             }
-
         });
 
     } catch (error) {
         console.error("Cart Restore Error:", error);
-
         localStorage.removeItem("jyotiCart");
     }
 }

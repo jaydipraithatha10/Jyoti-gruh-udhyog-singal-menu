@@ -461,3 +461,20 @@ footer p {
     border-radius: 0 !important;
     padding: 0 !important;
 }
+
+
+/* REMOVE EXTRA SPACE AROUND PRODUCT IMAGE */
+
+.product-row img.product-image {
+    width: 150px !important;
+    height: auto !important;
+    max-width: 150px !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto 10px !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+}

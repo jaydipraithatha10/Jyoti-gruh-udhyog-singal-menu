@@ -685,3 +685,38 @@ footer p {
         transition: none !important;
     }
 }
+
+/* JYOTI - SMOOTH CATEGORY OPEN */
+
+.category-title.category-active {
+    animation: jyotiCategoryOpen 0.8s ease both !important;
+}
+
+@keyframes jyotiCategoryOpen {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.94);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.category-products {
+    animation: jyotiProductsOpen 1s ease both !important;
+    transform-origin: top center;
+}
+
+@keyframes jyotiProductsOpen {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,13 +1,15 @@
 
 /* =========================================
    JYOTI GRUH UDHYOG
-   PREMIUM CENTER FOCUS MENU
+   PREMIUM MENU - FINAL VERSION
    SEQUENTIAL CATEGORY ANIMATION
    WHATSAPP CART
 ========================================= */
 
 const SHEET_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vStfoYZJzDES0lAav3gzVi4hHMrr-g-vu6oHbAecwVN7-j5ZfyZCE4wy5qE8oaH0fSw14Y97pHMmUrU/pub?gid=1327834650&single=true&output=csv";
+
+const CART_KEY = "jyotiCart";
 
 let menu = [];
 let openCategories = {};
@@ -22,9 +24,19 @@ const cartTotal = document.getElementById("cartTotal");
 const orderBtn = document.getElementById("orderBtn");
 
 
-/* =========================================
-   CSV PARSER
-========================================= */
+/* HTML SECURITY */
+
+function escapeHTML(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* CSV PARSER */
 
 function parseCSV(text) {
     const rows = [];
@@ -71,23 +83,7 @@ function parseCSV(text) {
 }
 
 
-/* =========================================
-   ESCAPE HTML
-========================================= */
-
-function escapeHTML(value) {
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
-
-
-/* =========================================
-   LOAD PRODUCTS
-========================================= */
+/* LOAD PRODUCTS */
 
 async function loadProducts() {
     try {
@@ -98,14 +94,14 @@ async function loadProducts() {
         });
 
         if (!response.ok) {
-            throw new Error("Sheet loading failed");
+            throw new Error("Google Sheet loading failed");
         }
 
         const csv = await response.text();
         buildMenu(csv);
 
     } catch (error) {
-        console.error("Product Loading Error:", error);
+        console.error("Loading Error:", error);
 
         if (loader) loader.style.display = "none";
 
@@ -120,9 +116,7 @@ async function loadProducts() {
 }
 
 
-/* =========================================
-   BUILD MENU
-========================================= */
+/* BUILD MENU */
 
 function buildMenu(csv) {
     const rows = parseCSV(csv);
@@ -161,7 +155,7 @@ function buildMenu(csv) {
         categoryMap[category].push({
             name,
             weight,
-            price: isNaN(price) ? 0 : price,
+            price: Number.isFinite(price) ? price : 0,
             image,
             voiceKeywords,
             qty: 0
@@ -182,16 +176,7 @@ function buildMenu(csv) {
 }
 
 
-/* =========================================
-   START
-========================================= */
-
-loadProducts();
-
-
-/* =========================================
-   GROUP PRODUCTS BY NAME
-========================================= */
+/* GROUP PRODUCTS */
 
 function groupProducts(products) {
     const groups = {};
@@ -210,9 +195,7 @@ function groupProducts(products) {
 }
 
 
-/* =========================================
-   CREATE PRODUCT CARD
-========================================= */
+/* PRODUCT CARD */
 
 function createProductCard(products, categoryIndex) {
     const first = products[0];
@@ -281,7 +264,8 @@ function createProductCard(products, categoryIndex) {
                 Number(this.dataset.category),
                 decodeURIComponent(this.dataset.name),
                 decodeURIComponent(this.dataset.weight),
-                Number(this.dataset.change)
+                Number(this.dataset.change),
+                this
             );
         });
     });
@@ -290,9 +274,7 @@ function createProductCard(products, categoryIndex) {
 }
 
 
-/* =========================================
-   RENDER MENU
-========================================= */
+/* RENDER MENU */
 
 function renderMenu(search = "") {
     if (!menuContainer) return;
@@ -322,15 +304,17 @@ function renderMenu(search = "") {
         totalProducts += item.groups.length;
     });
 
-    const selectedIndex = Object.keys(openCategories)
-        .find(key => openCategories[key] === true);
+    if (keyword === "") {
+        const selectedIndex = Object.keys(openCategories)
+            .find(key => openCategories[key] === true);
 
-    if (keyword === "" && selectedIndex !== undefined) {
-        visibleCategories.sort((a, b) => {
-            if (a.index === Number(selectedIndex)) return -1;
-            if (b.index === Number(selectedIndex)) return 1;
-            return a.index - b.index;
-        });
+        if (selectedIndex !== undefined) {
+            visibleCategories.sort((a, b) => {
+                if (a.index === Number(selectedIndex)) return -1;
+                if (b.index === Number(selectedIndex)) return 1;
+                return a.index - b.index;
+            });
+        }
     }
 
     visibleCategories.forEach(item => {
@@ -340,6 +324,7 @@ function renderMenu(search = "") {
 
         const tile = document.createElement("div");
         tile.className = "category-title";
+        tile.dataset.categoryIndex = item.index;
 
         if (isOpen && keyword === "") {
             tile.classList.add("category-active");
@@ -395,9 +380,7 @@ function renderMenu(search = "") {
 }
 
 
-/* =========================================
-   SEARCH
-========================================= */
+/* SEARCH */
 
 if (searchInput) {
     searchInput.addEventListener("input", function() {
@@ -406,109 +389,136 @@ if (searchInput) {
 }
 
 
-/* =========================================
-   SCROLL TO SELECTED CATEGORY
-========================================= */
+/* PRECISE SMOOTH SCROLL */
 
-function scrollToNewCategory() {
-    const activeCategory = menuContainer.querySelector(
-        ".category-title.category-active"
-    );
+function smoothScrollTo(targetY, duration = 650) {
+    return new Promise(resolve => {
+        const startY = window.scrollY;
+        const distance = targetY - startY;
 
-    if (!activeCategory) return;
+        if (Math.abs(distance) < 3) {
+            window.scrollTo(0, targetY);
+            resolve();
+            return;
+        }
 
-    const rect = activeCategory.getBoundingClientRect();
+        const startTime = performance.now();
 
-    const top = window.scrollY + rect.top - 20;
+        function step(now) {
+            const progress = Math.min(
+                (now - startTime) / duration,
+                1
+            );
 
-    window.scrollTo({
-        top: Math.max(0, top),
-        behavior: "smooth"
+            const eased =
+                progress < 0.5
+                    ? 4 * progress * progress * progress
+                    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+            window.scrollTo(
+                0,
+                startY + distance * eased
+            );
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                resolve();
+            }
+        }
+
+        requestAnimationFrame(step);
     });
 }
 
 
-/* =========================================
-   CATEGORY OPEN / CLOSE
-   CLOSE → SCROLL → OPEN
-========================================= */
+/* CLOSE → SCROLL → OPEN */
 
-function toggleCategory(index) {
+async function toggleCategory(index) {
     if (categorySwitching) return;
+
+    const keyword = searchInput
+        ? searchInput.value.trim()
+        : "";
+
+    if (keyword) {
+        openCategories = {};
+        renderMenu(keyword);
+        return;
+    }
 
     const wasOpen = openCategories[index] === true;
 
-    // Close the currently open category
     if (wasOpen) {
         openCategories = {};
-        renderMenu(searchInput ? searchInput.value : "");
-        return;
-    }
-
-    // Search results use normal rendering
-    if (searchInput && searchInput.value.trim()) {
-        openCategories = {};
-        renderMenu(searchInput.value);
-        return;
-    }
-
-    const oldTile = menuContainer.querySelector(
-        ".category-title.category-active"
-    );
-
-    const oldSection = menuContainer.querySelector(
-        ".category-products"
-    );
-
-    // No category is currently open
-    if (!oldTile) {
-        openCategories = {};
-        openCategories[index] = true;
-
         renderMenu();
-
-        requestAnimationFrame(() => {
-            scrollToNewCategory();
-        });
-
         return;
     }
 
-    // Start sequential switch
     categorySwitching = true;
 
-    oldTile.classList.add("category-closing");
+    try {
+        const oldTile = menuContainer.querySelector(
+            ".category-title.category-active"
+        );
 
-    if (oldSection) {
-        oldSection.classList.add("products-closing");
-    }
+        const oldSection = menuContainer.querySelector(
+            ".category-products"
+        );
 
-    // Wait until old category closes
-    setTimeout(() => {
+        /* FIRST CLOSE OLD CATEGORY */
+
+        if (oldTile) {
+            oldTile.classList.add("category-closing");
+
+            if (oldSection) {
+                oldSection.classList.add("products-closing");
+            }
+
+            await new Promise(resolve =>
+                setTimeout(resolve, 450)
+            );
+        }
+
+        /* RENDER ALL CATEGORIES CLOSED */
+
         openCategories = {};
-        openCategories[index] = true;
-
         renderMenu();
 
-        requestAnimationFrame(() => {
-            scrollToNewCategory();
+        /* FIND TARGET CATEGORY */
 
-            // Allow the new category to finish opening
-            setTimeout(() => {
-                categorySwitching = false;
-            }, 1200);
-        });
+        const targetTile = menuContainer.querySelector(
+            `.category-title[data-category-index="${index}"]`
+        );
 
-    }, 450);
+        if (!targetTile) return;
+
+        /* SCROLL BEFORE OPENING */
+
+        const rect = targetTile.getBoundingClientRect();
+        const targetY = window.scrollY + rect.top - 20;
+
+        await smoothScrollTo(
+            Math.max(0, targetY),
+            650
+        );
+
+        /* OPEN AFTER SCROLL COMPLETES */
+
+        openCategories[index] = true;
+        renderMenu();
+
+    } catch (error) {
+        console.error("Category Animation Error:", error);
+    } finally {
+        categorySwitching = false;
+    }
 }
 
 
-/* =========================================
-   CHANGE QUANTITY
-   NO MENU RE-RENDER
-========================================= */
+/* CHANGE QUANTITY - NO MENU RENDER */
 
-function changeQty(categoryIndex, productName, weight, change) {
+function changeQty(categoryIndex, productName, weight, change, clickedButton) {
     const category = menu[categoryIndex];
 
     if (!category) return;
@@ -520,40 +530,26 @@ function changeQty(categoryIndex, productName, weight, change) {
 
     if (!product) return;
 
-    product.qty += change;
-
-    if (product.qty < 0) {
-        product.qty = 0;
-    }
+    product.qty = Math.max(0, product.qty + change);
 
     saveCart();
     updateCart();
 
-    // Update only the selected quantity
-    document.querySelectorAll(".qty-btn").forEach(button => {
-        if (
-            Number(button.dataset.category) === categoryIndex &&
-            decodeURIComponent(button.dataset.name) === productName &&
-            decodeURIComponent(button.dataset.weight) === weight &&
-            button.dataset.change === "1"
-        ) {
-            const option = button.closest(".product-option");
+    const option = clickedButton
+        ? clickedButton.closest(".product-option")
+        : null;
 
-            if (option) {
-                const qtyElement = option.querySelector(".qty");
+    if (option) {
+        const qtyElement = option.querySelector(".qty");
 
-                if (qtyElement) {
-                    qtyElement.innerText = product.qty;
-                }
-            }
+        if (qtyElement) {
+            qtyElement.innerText = product.qty;
         }
-    });
+    }
 }
 
 
-/* =========================================
-   UPDATE CART
-========================================= */
+/* UPDATE CART */
 
 function updateCart() {
     let totalItems = 0;
@@ -583,9 +579,7 @@ function updateCart() {
 }
 
 
-/* =========================================
-   REVIEW
-========================================= */
+/* REVIEW */
 
 function sendReview(review) {
     const message = `નમસ્તે 🙏
@@ -604,9 +598,7 @@ ${review}
 }
 
 
-/* =========================================
-   WHATSAPP ORDER
-========================================= */
+/* WHATSAPP ORDER */
 
 if (orderBtn) {
     orderBtn.addEventListener("click", function() {
@@ -619,8 +611,8 @@ if (orderBtn) {
             category.products.forEach(product => {
                 if (product.qty > 0) {
                     if (!found) {
-                        message +=
-                            "\n📦 *" + category.category + "*\n";
+                        message += "\n📦 *" +
+                            category.category + "*\n";
                         found = true;
                     }
 
@@ -643,11 +635,11 @@ if (orderBtn) {
         message += "\n━━━━━━━━━━━━━━\n";
         message += "💰 Total : ₹" + total;
 
-        window.open(
+        const url =
             "https://wa.me/919712149344?text=" +
-            encodeURIComponent(message),
-            "_blank"
-        );
+            encodeURIComponent(message);
+
+        window.open(url, "_blank");
 
         menu.forEach(category => {
             category.products.forEach(product => {
@@ -655,7 +647,7 @@ if (orderBtn) {
             });
         });
 
-        localStorage.removeItem("jyotiCart");
+        localStorage.removeItem(CART_KEY);
 
         updateCart();
         openCategories = {};
@@ -664,9 +656,7 @@ if (orderBtn) {
 }
 
 
-/* =========================================
-   SAVE CART
-========================================= */
+/* SAVE CART */
 
 function saveCart() {
     const cart = [];
@@ -685,18 +675,16 @@ function saveCart() {
     });
 
     localStorage.setItem(
-        "jyotiCart",
+        CART_KEY,
         JSON.stringify(cart)
     );
 }
 
 
-/* =========================================
-   RESTORE CART
-========================================= */
+/* RESTORE CART */
 
 function restoreCart() {
-    const savedCart = localStorage.getItem("jyotiCart");
+    const savedCart = localStorage.getItem(CART_KEY);
 
     if (!savedCart) return;
 
@@ -727,6 +715,11 @@ function restoreCart() {
 
     } catch (error) {
         console.error("Cart Restore Error:", error);
-        localStorage.removeItem("jyotiCart");
+        localStorage.removeItem(CART_KEY);
     }
 }
+
+
+/* START */
+
+loadProducts();

@@ -2,7 +2,7 @@
 /* =========================================
    JYOTI GRUH UDHYOG
    CENTER FOCUS CATEGORY MENU
-   SMOOTH CATEGORY + WHATSAPP CART
+   SMOOTH SCROLL + WHATSAPP CART
 ========================================= */
 
 const SHEET_URL =
@@ -446,16 +446,14 @@ function renderMenu(search = "") {
 if (searchInput) {
 
     searchInput.addEventListener("input", function() {
-
         renderMenu(this.value);
-
     });
 
 }
 
 
 /* =========================================
-   CATEGORY OPEN / CLOSE
+   CATEGORY OPEN / CLOSE + AUTO SCROLL
 ========================================= */
 
 function toggleCategory(index) {
@@ -469,6 +467,34 @@ function toggleCategory(index) {
     }
 
     renderMenu(searchInput ? searchInput.value : "");
+
+    if (!wasOpen && (!searchInput || !searchInput.value.trim())) {
+
+        requestAnimationFrame(() => {
+
+            const activeCategory = menuContainer.querySelector(
+                ".category-title.category-active"
+            );
+
+            if (activeCategory) {
+
+                const rect = activeCategory.getBoundingClientRect();
+
+                const top =
+                    window.scrollY +
+                    rect.top -
+                    20;
+
+                window.scrollTo({
+                    top: Math.max(0, top),
+                    behavior: "smooth"
+                });
+
+            }
+
+        });
+
+    }
 }
 
 
@@ -497,15 +523,12 @@ function changeQty(categoryIndex, productName, weight, change) {
     }
 
     saveCart();
-
     updateCart();
 
 
-    // Update only the selected product quantity
+    // Update only selected quantity
 
-    const buttons = document.querySelectorAll(".qty-btn");
-
-    buttons.forEach(button => {
+    document.querySelectorAll(".qty-btn").forEach(button => {
 
         if (
             Number(button.dataset.category) === categoryIndex &&
@@ -523,6 +546,7 @@ function changeQty(categoryIndex, productName, weight, change) {
                 if (qtyElement) {
                     qtyElement.innerText = product.qty;
                 }
+
             }
         }
 
@@ -554,7 +578,6 @@ function updateCart() {
         });
 
     });
-
 
     if (cartItems) {
         cartItems.innerText = totalItems;
@@ -607,7 +630,6 @@ if (orderBtn) {
         let total = 0;
 
         let message = "🛒 *Jyoti Gruh Udhyog*\n\n";
-
 
         menu.forEach(category => {
 
@@ -667,9 +689,7 @@ if (orderBtn) {
         menu.forEach(category => {
 
             category.products.forEach(product => {
-
                 product.qty = 0;
-
             });
 
         });

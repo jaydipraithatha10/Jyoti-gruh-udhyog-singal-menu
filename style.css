@@ -663,3 +663,55 @@ footer p {
         transition: none !important;
     }
 }
+
+
+/* SLOW PREMIUM CATEGORY ANIMATION */
+
+.category-title {
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.category-title.category-active {
+    animation: categoryCenter 0.8s ease both !important;
+}
+
+@keyframes categoryCenter {
+    0% {
+        opacity: 0.7;
+        transform: scale(0.94);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.category-products {
+    animation: productOpen 0.9s ease both !important;
+}
+
+@keyframes productOpen {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-row {
+    animation: cardOpen 0.7s ease both !important;
+}
+
+@keyframes cardOpen {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

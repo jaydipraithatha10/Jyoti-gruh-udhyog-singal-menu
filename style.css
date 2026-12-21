@@ -720,3 +720,23 @@ footer p {
         transform: translateY(0);
     }
 }
+
+/* =====================================
+   JYOTI LAYOUT FIX
+   CATEGORY + FULL WIDTH PRODUCTS
+===================================== */
+
+#menuContainer > .category {
+    display: contents;
+}
+
+#menuContainer > .category > div[id^="cat-"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+}
+
+#menuContainer > .category > div[id^="cat-"] .product-row {
+    width: 100%;
+    max-width: 100%;
+}

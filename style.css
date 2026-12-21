@@ -721,3 +721,75 @@ footer p {
     animation: none !important;
     transition: none !important;
 }
+
+
+/* =========================================
+   JYOTI PREMIUM CATEGORY ANIMATION
+========================================= */
+
+/* Category movement */
+.category-title {
+    transition:
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease !important;
+}
+
+/* Active category */
+.category-title.category-active {
+    animation: categoryPremiumOpen 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes categoryPremiumOpen {
+    0% {
+        opacity: 0.65;
+        transform: scale(0.94);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Products entrance */
+.category-products {
+    animation: productsPremiumOpen 0.85s ease both;
+    transform-origin: top center;
+}
+
+@keyframes productsPremiumOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* No animation on product cards */
+.product-row {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Category touch feedback */
+.category-title:active {
+    transform: scale(0.98);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .category-title,
+    .category-products,
+    .product-row {
+        animation: none !important;
+        transition: none !important;
+    }
+}

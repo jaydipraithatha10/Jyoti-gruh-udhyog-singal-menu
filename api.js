@@ -521,6 +521,7 @@ if(voiceBtn && ("webkitSpeechRecognition" in window || "SpeechRecognition" in wi
             searchInput.value = spokenText;
             openCategoryIndex = -1;
             renderMenu(spokenText);
+
         }
     };
 

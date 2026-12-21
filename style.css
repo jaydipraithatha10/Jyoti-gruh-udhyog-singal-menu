@@ -578,3 +578,88 @@ footer p {
         padding: 11px 10px;
     }
 }
+
+
+/* =================================
+   SMOOTH CATEGORY ANIMATION
+================================= */
+
+/* Category smooth movement */
+.category-title {
+    transition:
+        background .35s ease,
+        border-color .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease !important;
+}
+
+/* Center category animation */
+.category-title.category-active {
+    animation: categoryCenter .45s ease both;
+}
+
+@keyframes categoryCenter {
+    0% {
+        opacity: .65;
+        transform: scale(.96);
+    }
+
+    65% {
+        transform: scale(1.015);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Product smooth entrance */
+.category-products {
+    animation: productOpen .5s ease both;
+    transform-origin: top center;
+}
+
+@keyframes productOpen {
+    0% {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Product card entrance */
+.product-row {
+    animation: cardOpen .45s ease both;
+}
+
+@keyframes cardOpen {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Touch feedback */
+.category-title:active {
+    transform: scale(.97);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .category-title,
+    .category-products,
+    .product-row {
+        animation: none !important;
+        transition: none !important;
+    }
+}

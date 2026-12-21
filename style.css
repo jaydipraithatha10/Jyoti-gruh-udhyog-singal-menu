@@ -1,8 +1,8 @@
 
 /* =========================================
    JYOTI GRUH UDHYOG
-   PREMIUM BROWN + GOLD THEME
-   CATEGORY + FULL WIDTH PRODUCT LAYOUT
+   PREMIUM BROWN + GOLD
+   CENTER FOCUS CATEGORY DESIGN
 ========================================= */
 
 * {
@@ -18,7 +18,7 @@ html {
 
 body {
     background: #17110d;
-    color: #ffffff;
+    color: #fff;
     overflow-x: hidden;
 }
 
@@ -26,7 +26,6 @@ body {
 
 .header {
     background: linear-gradient(145deg,#100b08,#392012,#160e09);
-    color: #ffffff;
     text-align: center;
     padding: 28px 16px 30px;
     border-bottom: 2px solid #bd9145;
@@ -49,18 +48,18 @@ body {
     font-size: 26px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: #ffffff;
+    color: #fff;
     text-shadow: 1px 2px 3px #000;
 }
 
 .tagline,
 .location {
     margin-top: 8px;
-    color: #ffffff;
+    color: #fff;
     font-size: 15px;
 }
 
-/* CALL + WHATSAPP */
+/* CONTACT */
 
 .contact {
     display: flex !important;
@@ -100,7 +99,7 @@ body {
 .product-heading {
     margin-bottom: 17px;
     text-align: center;
-    color: #ffffff;
+    color: #fff;
     font-size: 23px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -121,14 +120,14 @@ body {
     outline: none;
     font-size: 15px;
     background: #261a12;
-    color: #ffffff;
+    color: #fff;
 }
 
 #searchInput::placeholder {
     color: #d0d0d0;
 }
 
-/* MAIN MENU GRID */
+/* CATEGORY GRID */
 
 #menuContainer {
     display: grid !important;
@@ -139,20 +138,20 @@ body {
     align-items: start !important;
 }
 
-/* CATEGORY BOX */
+/* CATEGORY TILE */
 
 .category-title {
     display: flex !important;
     justify-content: space-between !important;
     align-items: center !important;
-    gap: 5px !important;
+    gap: 6px !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 105px !important;
+    min-height: 100px !important;
     margin: 0 !important;
     padding: 12px 9px !important;
     background: linear-gradient(120deg,#57351b,#29190f) !important;
-    color: #ffffff !important;
+    color: #fff !important;
     border-radius: 15px !important;
     border: 1px solid #bd9145 !important;
     cursor: pointer;
@@ -166,6 +165,19 @@ body {
     transform: scale(.98);
 }
 
+/* ACTIVE CATEGORY CENTER */
+
+.category-title.category-active {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 85px !important;
+    justify-content: center !important;
+    gap: 15px !important;
+    border: 2px solid #e1b85f !important;
+    background: linear-gradient(120deg,#70451f,#382012) !important;
+    box-shadow: 0 5px 20px rgba(218,174,88,.2);
+}
+
 .category-name {
     flex: 1;
     min-width: 0;
@@ -174,6 +186,11 @@ body {
     overflow-wrap: anywhere;
     font-size: 15px;
     font-weight: 700;
+}
+
+.category-active .category-name {
+    flex: 0 1 auto;
+    font-size: 19px;
 }
 
 .category-count {
@@ -186,14 +203,14 @@ body {
     font-weight: 700;
 }
 
-/* FULL WIDTH PRODUCT SECTION */
+/* PRODUCT SECTION */
 
 .category-products {
     grid-column: 1 / -1 !important;
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin: 0 0 18px 0 !important;
+    margin: 0 0 20px 0 !important;
     padding: 0 !important;
 }
 
@@ -233,7 +250,7 @@ body {
 .product-name {
     font-size: 20px;
     font-weight: 700;
-    color: #ffffff;
+    color: #fff;
     line-height: 1.5;
     text-align: center !important;
     margin-bottom: 8px;
@@ -258,13 +275,13 @@ body {
     padding: 8px 18px;
     border-radius: 30px;
     background: #49301d;
-    color: #ffffff;
+    color: #fff;
     border: 1px solid #94703c;
     font-size: 14px;
     font-weight: 600;
 }
 
-/* QUANTITY BUTTONS */
+/* QUANTITY */
 
 .qty-box {
     display: flex;
@@ -290,10 +307,10 @@ body {
     text-align: center;
     font-size: 22px;
     font-weight: 700;
-    color: #ffffff;
+    color: #fff;
 }
 
-/* CART BAR */
+/* CART */
 
 .cart-bar {
     position: fixed;
@@ -311,13 +328,13 @@ body {
 }
 
 .cart-details strong {
-    color: #ffffff;
+    color: #fff;
     font-size: 16px;
 }
 
 #cartTotal {
     margin-top: 4px;
-    color: #ffffff;
+    color: #fff;
     font-size: 22px;
     font-weight: 700;
 }
@@ -333,7 +350,7 @@ body {
     cursor: pointer;
 }
 
-/* REVIEW SECTION */
+/* REVIEW */
 
 .review-section {
     background: linear-gradient(145deg,#2c2017,#1c140f);
@@ -345,7 +362,7 @@ body {
 }
 
 .review-section h3 {
-    color: #ffffff;
+    color: #fff;
     font-size: 19px;
     margin-bottom: 18px;
 }
@@ -400,7 +417,7 @@ body {
 
 .loader p {
     margin-top: 15px;
-    color: #ffffff;
+    color: #fff;
     font-weight: 600;
 }
 
@@ -416,7 +433,7 @@ body {
     grid-column: 1 / -1;
     text-align: center;
     padding: 80px 20px;
-    color: #ffffff;
+    color: #fff;
     font-size: 20px;
     font-weight: 700;
 }
@@ -432,7 +449,7 @@ footer {
 }
 
 footer p {
-    color: #ffffff;
+    color: #fff;
     font-size: 14px;
     font-weight: 500;
 }
@@ -454,7 +471,7 @@ footer p {
 
 /* MOBILE */
 
-@media (max-width: 768px) {
+@media(max-width:768px) {
 
     .header {
         padding: 24px 16px 28px;
@@ -479,12 +496,16 @@ footer p {
     }
 
     .category-title {
-        min-height: 100px !important;
+        min-height: 95px !important;
         padding: 10px 7px !important;
     }
 
     .category-name {
         font-size: 14px;
+    }
+
+    .category-active .category-name {
+        font-size: 18px;
     }
 
     .category-count {
@@ -522,7 +543,7 @@ footer p {
 
 /* SMALL MOBILE */
 
-@media (max-width: 380px) {
+@media(max-width:380px) {
 
     .header h1 {
         font-size: 21px;
@@ -541,6 +562,10 @@ footer p {
 
     .category-name {
         font-size: 12px;
+    }
+
+    .category-active .category-name {
+        font-size: 16px;
     }
 
     .category-count {

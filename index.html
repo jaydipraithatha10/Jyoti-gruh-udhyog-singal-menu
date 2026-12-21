@@ -1,207 +1,132 @@
 <!DOCTYPE html>
 <html lang="gu">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#6B3F20">
-    <meta name="description" content="Jyoti Gruh Udhyog Product Menu">
+    <meta name="description" content="Jyoti Gruh Udhyog - Premium Homemade Products, Rajkot">
 
-    <title>Jyoti Gruh Udhyog</title>
-    
-<link rel="manifest" href="manifest.json">
+    <title>Jyoti Gruh Udhyog | Rajkot</title>
 
-<meta name="mobile-web-app-capable"
-      content="yes">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./favicon.ico">
 
-<meta name="apple-mobile-web-app-capable"
-      content="yes">
-
-<meta name="apple-mobile-web-app-status-bar-style"
-      content="default">
-
-<meta name="apple-mobile-web-app-title"
-      content="Jyoti Gruh Udhyog">
-    <link rel="icon" href="favicon.ico">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Jyoti Gruh Udhyog">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=12">
-
+    <link rel="stylesheet" href="./style.css?v=21">
 </head>
 
 <body>
 
-<header class="header">
+    <header class="header">
+        <img src="./logo.webp" class="logo" alt="Jyoti Gruh Udhyog">
 
-    <img src="logo.webp" class="logo" alt="Jyoti Gruh Udhyog">
+        <h1>JYOTI GRUH UDHYOG</h1>
 
-    <h1>JYOTI GRUH UDHYOG</h1>
+        <p class="tagline">Taste of Home in Every Bite</p>
+        <p class="location">📍 Rajkot, Gujarat</p>
 
-    <p class="tagline">
-        Taste of Home in Every Bite
-    </p>
+        <div class="contact">
+            <a href="tel:+919712149344" class="call-btn">📞 Call</a>
 
-    <p class="location">
-        📍 Rajkot, Gujarat
-    </p>
+            <a href="https://wa.me/919712149344"
+               class="whatsapp-btn"
+               target="_blank"
+               rel="noopener noreferrer">
+                💬 WhatsApp
+            </a>
+        </div>
+    </header>
 
-    <div class="contact">
+    <section class="menu-header">
+        <h2 class="product-heading">
+            PRODUCT LIST (<span id="productCount">0</span>)
+        </h2>
 
-        <a href="tel:+919712149344" class="call-btn">
-            📞 Call
-        </a>
+        <div class="search-box">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="🔍 Search Products..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search products">
+        </div>
+    </section>
 
-        <a href="https://wa.me/919712149344" class="whatsapp-btn" target="_blank">
-            💬 WhatsApp
-        </a>
+    <main id="menuContainer">
+        <div id="loader" class="loader">
+            <div class="spinner"></div>
+            <p>Loading Products...</p>
+        </div>
+    </main>
 
-    </div>
+    <section class="review-section">
+        <h3>🌟 તમને અમારી પ્રોડક્ટ કેવી લાગી?</h3>
 
-</header>
+        <div class="review-buttons">
+            <button type="button"
+                    class="review-btn excellent"
+                    onclick="sendReview('ઉત્તમ')">
+                😊 ઉત્તમ
+            </button>
 
-<section class="menu-header">
+            <button type="button"
+                    class="review-btn good"
+                    onclick="sendReview('સારી')">
+                🙂 સારી
+            </button>
 
-    <h2 class="product-heading">
-        PRODUCT LIST
-        (<span id="productCount">0</span>)
-    </h2>
+            <button type="button"
+                    class="review-btn improve"
+                    onclick="sendReview('સુધારાની જરૂર છે')">
+                🙏 સુધારાની જરૂર છે
+            </button>
+        </div>
+    </section>
 
-    <div class="search-box">
+    <div id="cartBar" class="cart-bar">
+        <div class="cart-details">
+            <strong>
+                🛒 Cart (<span id="cartItems">0</span>)
+            </strong>
 
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="🔍 Search Products..."
-            autocomplete="off"
-            spellcheck="false">
-
-       
-
-    </div>
-
-
-</section>
-
-<main id="menuContainer">
-
-    <div id="loader" class="loader">
-
-        <div class="spinner"></div>
-
-        <p>Loading Products...</p>
-
-    </div>
-
-</main>
-
-<section class="review-section">
-
-    <h3>🌟 તમને અમારી પ્રોડક્ટ કેવી લાગી?</h3>
-
-    <div class="review-buttons">
-
-        <button class="review-btn excellent"
-            onclick="sendReview('ઉત્તમ')">
-
-            😊 ઉત્તમ
-
-        </button>
-
-        <button class="review-btn good"
-            onclick="sendReview('સારી')">
-
-            🙂 સારી
-
-        </button>
-
-        <button class="review-btn improve"
-            onclick="sendReview('સુધારાની જરૂર છે')">
-
-            🙏 સુધારાની જરૂર છે
-
-        </button>
-
-    </div>
-
-</section>
-
-<div id="cartBar" class="cart-bar">
-
-    <div class="cart-details">
-
-        <strong>
-
-            🛒 Cart
-            (<span id="cartItems">0</span>)
-
-        </strong>
-
-        <div id="cartTotal">
-
-            ₹0
-
+            <div id="cartTotal">₹0</div>
         </div>
 
+        <button type="button" id="orderBtn">
+            🟢 Order on WhatsApp
+        </button>
     </div>
 
-    <button id="orderBtn">
+    <footer>
+        <p>© 2026 Jyoti Gruh Udhyog</p>
+        <p>Rajkot, Gujarat</p>
+    </footer>
 
-        🟢 Order on WhatsApp
+    <script src="./api.js?v=21"></script>
 
-    </button>
-
-</div>
-
-<footer>
-
-    <p>
-
-        © 2026 Jyoti Gruh Udhyog
-
-    </p>
-
-</footer>
-
-<script src="api.js?v=14"></script>
-<script>
-
-if ("serviceWorker" in navigator) {
-
-    window.addEventListener(
-        "load",
-        function(){
-
-            navigator.serviceWorker.register(
-                "./service-worker.js"
-            )
-            .then(function(){
-
-                console.log(
-                    "Jyoti PWA ready"
-                );
-
-            })
-            .catch(function(error){
-
-                console.log(
-                    "PWA Error:",
-                    error
-                );
-
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function() {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then(function() {
+                        console.log("Jyoti PWA Ready");
+                    })
+                    .catch(function(error) {
+                        console.log("PWA Error:", error);
+                    });
             });
-
         }
-    );
-
-}
-
-</script>
+    </script>
 
 </body>
-
 </html>

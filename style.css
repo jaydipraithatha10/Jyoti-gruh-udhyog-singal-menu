@@ -715,3 +715,9 @@ footer p {
         transform: translateY(0);
     }
 }
+
+/* STOP ANIMATION DURING CART UPDATE */
+.product-row {
+    animation: none !important;
+    transition: none !important;
+}

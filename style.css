@@ -2,7 +2,7 @@
 /* =========================================
    JYOTI GRUH UDHYOG
    PREMIUM BROWN + GOLD
-   CENTER FOCUS CATEGORY DESIGN
+   CLEAN CENTER FOCUS DESIGN
 ========================================= */
 
 * {
@@ -158,14 +158,18 @@ body {
     user-select: none;
     text-align: center !important;
     box-shadow: 0 5px 15px rgba(0,0,0,.3);
-    transition: .25s;
+    transition:
+        background .5s ease,
+        border-color .5s ease,
+        box-shadow .5s ease,
+        transform .5s ease !important;
 }
 
 .category-title:active {
     transform: scale(.98);
 }
 
-/* ACTIVE CATEGORY CENTER */
+/* ACTIVE CATEGORY */
 
 .category-title.category-active {
     grid-column: 1 / -1 !important;
@@ -176,7 +180,38 @@ body {
     border: 2px solid #e1b85f !important;
     background: linear-gradient(120deg,#70451f,#382012) !important;
     box-shadow: 0 5px 20px rgba(218,174,88,.2);
+    animation: categoryOpen .65s ease both;
 }
+
+/* CATEGORY OPEN ANIMATION */
+
+@keyframes categoryOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* CATEGORY CLOSE ANIMATION */
+
+.category-title.category-closing {
+    animation: categoryClose .4s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes categoryClose {
+    to {
+        opacity: 0;
+        transform: scale(.96);
+    }
+}
+
+/* CATEGORY TEXT */
 
 .category-name {
     flex: 1;
@@ -212,6 +247,41 @@ body {
     max-width: 100% !important;
     margin: 0 0 20px 0 !important;
     padding: 0 !important;
+    animation: productsOpen .8s ease both;
+    transform-origin: top center;
+}
+
+/* PRODUCTS OPEN */
+
+@keyframes productsOpen {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PRODUCTS CLOSE */
+
+.category-products.products-closing {
+    animation: productsClose .4s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes productsClose {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
 }
 
 /* PRODUCT CARD */
@@ -228,6 +298,8 @@ body {
     border: 1px solid #73532d;
     box-shadow: 0 7px 20px rgba(0,0,0,.35);
     overflow: hidden;
+    animation: none !important;
+    transition: none !important;
 }
 
 /* PRODUCT IMAGE */
@@ -579,82 +651,8 @@ footer p {
     }
 }
 
+/* ACCESSIBILITY */
 
-/* =================================
-   SMOOTH CATEGORY ANIMATION
-================================= */
-
-/* Category smooth movement */
-.category-title {
-    transition:
-        background .35s ease,
-        border-color .35s ease,
-        transform .35s ease,
-        box-shadow .35s ease !important;
-}
-
-/* Center category animation */
-.category-title.category-active {
-    animation: categoryCenter .45s ease both;
-}
-
-@keyframes categoryCenter {
-    0% {
-        opacity: .65;
-        transform: scale(.96);
-    }
-
-    65% {
-        transform: scale(1.015);
-    }
-
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* Product smooth entrance */
-.category-products {
-    animation: productOpen .5s ease both;
-    transform-origin: top center;
-}
-
-@keyframes productOpen {
-    0% {
-        opacity: 0;
-        transform: translateY(-15px);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Product card entrance */
-.product-row {
-    animation: cardOpen .45s ease both;
-}
-
-@keyframes cardOpen {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Touch feedback */
-.category-title:active {
-    transform: scale(.97);
-}
-
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
     .category-title,
     .category-products,
@@ -662,134 +660,8 @@ footer p {
         animation: none !important;
         transition: none !important;
     }
-}
 
-
-/* SLOW PREMIUM CATEGORY ANIMATION */
-
-.category-title {
-    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-
-.category-title.category-active {
-    animation: categoryCenter 0.8s ease both !important;
-}
-
-@keyframes categoryCenter {
-    0% {
-        opacity: 0.7;
-        transform: scale(0.94);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-.category-products {
-    animation: productOpen 0.9s ease both !important;
-}
-
-@keyframes productOpen {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.product-row {
-    animation: cardOpen 0.7s ease both !important;
-}
-
-@keyframes cardOpen {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* STOP ANIMATION DURING CART UPDATE */
-.product-row {
-    animation: none !important;
-    transition: none !important;
-}
-
-
-/* =========================================
-   JYOTI PREMIUM CATEGORY ANIMATION
-========================================= */
-
-/* Category movement */
-.category-title {
-    transition:
-        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        background 0.5s ease,
-        border-color 0.5s ease,
-        box-shadow 0.5s ease !important;
-}
-
-/* Active category */
-.category-title.category-active {
-    animation: categoryPremiumOpen 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes categoryPremiumOpen {
-    0% {
-        opacity: 0.65;
-        transform: scale(0.94);
-    }
-    70% {
-        opacity: 1;
-        transform: scale(1.02);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* Products entrance */
-.category-products {
-    animation: productsPremiumOpen 0.85s ease both;
-    transform-origin: top center;
-}
-
-@keyframes productsPremiumOpen {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* No animation on product cards */
-.product-row {
-    animation: none !important;
-    transition: none !important;
-}
-
-/* Category touch feedback */
-.category-title:active {
-    transform: scale(0.98);
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    .category-title,
-    .category-products,
-    .product-row {
-        animation: none !important;
-        transition: none !important;
+    html {
+        scroll-behavior: auto;
     }
 }
